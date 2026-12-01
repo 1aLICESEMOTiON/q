@@ -1,0 +1,28 @@
+name: NinebotKey
+options:
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    PRODUCT_BUNDLE_IDENTIFIER: com.ninebotkey.app
+targets:
+  NinebotKey:
+    type: application
+    platform: iOS
+    sources:
+      - AES128.swift
+      - ContentView.swift
+      - Frame.swift
+      - Models.swift
+      - NinebotKeyApp.swift
+      - Session.swift
+      - V2Crypto.swift
+    info:
+      path: Info.plist
+    settings:
+      base:
+        PRODUCT_NAME: NinebotKey
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
