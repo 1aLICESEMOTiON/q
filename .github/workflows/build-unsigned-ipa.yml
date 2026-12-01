@@ -3,10 +3,12 @@ name: Build unsigned IPA
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - 'dist/NinebotKey-unsigned.ipa'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -31,3 +33,17 @@ jobs:
           name: NinebotKey-unsigned-ipa
           path: build/NinebotKey-unsigned.ipa
           if-no-files-found: error
+
+      - name: Copy IPA into repository
+        run: |
+          mkdir -p dist
+          cp build/NinebotKey-unsigned.ipa dist/NinebotKey-unsigned.ipa
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/NinebotKey-unsigned.ipa
+          if git diff --cached --quiet; then
+            echo "IPA in dist is already up to date"
+          else
+            git commit -m "Add unsigned IPA build artifact"
+            git push
+          fi
